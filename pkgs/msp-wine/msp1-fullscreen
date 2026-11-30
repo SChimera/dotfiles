@@ -3,6 +3,19 @@ set -euo pipefail
 export WINEPREFIX="$HOME/.local/share/msp-wine/prefix"
 export WINEDEBUG="${WINEDEBUG:--all}"
 export WINEDLLOVERRIDES="winemenubuilder.exe=d"
+# Wine reuses an existing client, but does not bring its niri workspace forward.
+if python3 - <<'PY'
+import json, subprocess, sys
+windows = json.loads(subprocess.check_output(['niri', 'msg', '--json', 'windows']))
+for window in windows:
+    if window['app_id'] == 'explorer.exe' and window['title'] == 'MSP1 - Wine Desktop':
+        subprocess.run(['niri', 'msg', 'action', 'focus-window', '--id', str(window['id'])], check=True)
+        sys.exit(0)
+sys.exit(1)
+PY
+then
+    exit 0
+fi
 cd "$WINEPREFIX/drive_c/Games/MovieStarPlanet"
 wine explorer /desktop=MSP1,2560x1396 start /unix "$PWD/MovieStarPlanet.exe" &
 wine "$MSP_WINE_HELPERS/borderless.exe" 2371 1396 2560 1396
