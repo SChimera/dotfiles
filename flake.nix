@@ -2,13 +2,13 @@
   description = "NixOS configuration for my hosts";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     nixos-hardware = {
       url = "github:NixOS/nixos-hardware";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     lanzaboote = {
-      url = "github:nix-community/lanzaboote/v1.1.0";
+      url = "github:nix-community/lanzaboote/v1.2.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
@@ -24,7 +24,7 @@
     };
 
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -65,12 +65,12 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # Pinned to the nixos-26.05 branch to match stable nixpkgs + home-manager.
+    # Pinned to the nixos-26.11 branch to match stable nixpkgs + home-manager.
     # Intentionally NOT following our nixpkgs: nixvim builds against its own
-    # tested nixos-26.05 pin, which avoids the programs.nixvim.nixpkgs.source
+    # tested nixos-26.11 pin, which avoids the programs.nixvim.nixpkgs.source
     # warning (at the cost of a second, near-identical nixpkgs in the lock).
     nixvim = {
-      url = "github:nix-community/nixvim/nixos-26.05";
+      url = "github:nix-community/nixvim/nixos-26.11";
     };
 
     # Nix packaging of sgtaziz/lian-li-linux (fan/RGB control for the SL V2).

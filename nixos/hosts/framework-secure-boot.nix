@@ -8,8 +8,8 @@
   boot.lanzaboote = {
     enable = true;
     pkiBundle = "/var/lib/sbctl";
-    # systemd-pcrlock supports at most eight boot variants.
-    configurationLimit = 8;
+    # Measured Boot covers two bootloader versions across four generations.
+    configurationLimit = 4;
     measuredBoot = {
       enable = true;
       # Bind unlocking to firmware, the signed boot chain, and Secure Boot.
@@ -18,7 +18,6 @@
     };
   };
 
-  boot.initrd.systemd.enable = true;
   boot.initrd.systemd.tpm2.enable = true;
   boot.initrd.luks.devices.cryptroot.crypttabExtraOpts = [ "tpm2-device=auto" ];
   security.tpm2.enable = true;

@@ -8,9 +8,9 @@ let
   # Upstream espeakng-loader exists only to ship a bundled prebuilt
   # libespeak-ng and locate it at runtime — the wrong mechanism on NixOS.
   # This shim exposes the same API backed by nixpkgs' espeak-ng instead.
-  espeakng-loader = python.pkgs.buildPythonPackage {
+  espeakng-loader = python.pkgs.buildPythonPackage rec {
     pname = "espeakng-loader";
-    version = "1.0.0-nixpkgs";
+    version = "1.0.0";
     pyproject = true;
     build-system = [ python.pkgs.hatchling ];
     src = pkgs.runCommand "espeakng-loader-src" { } ''
@@ -22,7 +22,7 @@ let
 
       [project]
       name = "espeakng-loader"
-      version = "1.0.0"
+      version = "${version}"
 
       [tool.hatch.build.targets.wheel]
       packages = ["espeakng_loader"]

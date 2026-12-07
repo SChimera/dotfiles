@@ -271,7 +271,7 @@ passphrase slot. No disk passphrase should be needed for a normal boot afterward
 The login password and screen lock still apply.
 
 Verify another reboot after a normal `nh os switch`. Lanzaboote updates the
-managed policy with the installed generations, keeping up to eight boot entries.
+managed policy with the installed generations, keeping up to four boot entries.
 Firmware changes can require the recovery passphrase. `systemd-pcrlock` is still
 experimental, so keep that recovery method available even after successful tests.
 If TPM unlocking fails, use the passphrase and investigate before changing any

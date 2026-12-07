@@ -25,5 +25,5 @@
   # the user manager wait the full 90s stop timeout before SIGKILL at shutdown.
   # Shorten it for user units only (system services keep their graceful window).
   # https://github.com/bottlesdevs/bottles/issues/4423
-  systemd.user.extraConfig = "DefaultTimeoutStopSec=10s";
+  systemd.user.settings.Manager.DefaultTimeoutStopSec = "10s";
 }

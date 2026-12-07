@@ -13,6 +13,8 @@
   boot.kernelPackages = pkgs.linuxPackages_latest;
 
   services.power-profiles-daemon.enable = true;
+  # DankMaterialShell uses pkexec for privileged laptop settings.
+  security.polkit.enablePkexecWrapper = true;
   # DMS reads battery charge and charging state through UPower.
   services.upower.enable = true;
 
