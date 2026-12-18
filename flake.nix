@@ -12,11 +12,18 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
+    nixpkgs-tailscale.url = "github:NixOS/nixpkgs/ea90dbb64b4a476a20f3d861aa7861a19af2832b";
     # Dedicated input so fast-moving developer tools track nixpkgs' newest packaged versions
     # without dragging the unstable desktop stack. `nix flake update nixpkgs-ai-tools` to bump.
     # master, not nixos-unstable: package updates land here first,
     # channel promotion lags days behind.
     nixpkgs-ai-tools.url = "github:NixOS/nixpkgs/master";
+
+    # Track Codex releases independently of nixpkgs. `nix flake update codex` to bump.
+    codex = {
+      url = "github:sadjow/codex-cli-nix";
+      inputs.nixpkgs.follows = "nixpkgs-ai-tools";
+    };
 
     herdr = {
       url = "github:herdrdev/herdr/v0.9.5";

@@ -1,20 +1,7 @@
 { config, inputs, lib, pkgs, pkgs-unstable, ... }:
 let
-  # Upstream release ahead of nixpkgs; remove once freelens-bin reaches 2.1.0.
-  freelens = pkgs-unstable.callPackage
-    "${inputs.nixpkgs-unstable}/pkgs/by-name/fr/freelens-bin/linux.nix" {
-      pname = "freelens-bin";
-      version = "2.1.0";
-      src = pkgs-unstable.fetchurl {
-        url = "https://github.com/freelensapp/freelens/releases/download/v2.1.0/Freelens-2.1.0-linux-amd64.AppImage";
-        hash = "sha256-D3xaJA7e5mTSXxwYKDp6Z62Y3PM/TQPMMZv1gb/tG9I=";
-      };
-      inherit (pkgs-unstable.freelens-bin) meta;
-      passthru = {};
-    };
-
   # The pinned Nixpkgs still ships Rider 2026.2.4, which is blocked by its advisory.
-  rider = pkgs.jetbrains.rider.overrideAttrs (old: rec {
+  rider = pkgs.rider.overrideAttrs (old: rec {
     version = "2026.3.0.2";
     src = pkgs.fetchurl {
       url = "https://download.jetbrains.com/rider/JetBrains.Rider-${version}.tar.gz";
@@ -60,7 +47,7 @@ in
     pulumi-bin
     terraform
     argocd
-    freelens
+    pkgs-unstable.freelens-bin
     rider
     dotnetSdk
     dbeaver-bin

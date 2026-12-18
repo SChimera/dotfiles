@@ -21,6 +21,7 @@
   services.printing.enable = true;
 
   services.tailscale = {
+    package = inputs.nixpkgs-tailscale.legacyPackages.${pkgs.stdenv.hostPlatform.system}.tailscale;
     enable = true;
     openFirewall = true;
     # Allow using exit nodes and subnet routes selected in Dankscale.

@@ -1,7 +1,7 @@
 { pkgs }:
 let
   wine = pkgs.wineWow64Packages.stable;
-  helpers = pkgs.pkgsCross.mingwW64.stdenv.mkDerivation {
+  helpers = pkgs.pkgsCross.mingw-msvcrt-x86_64.stdenv.mkDerivation {
     pname = "msp-wine-helpers";
     version = "2026-09-25";
     src = ./.;

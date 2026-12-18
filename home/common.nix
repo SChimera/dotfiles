@@ -42,7 +42,7 @@
     spotify
     proton-vpn
     pkgs-ai-tools.claude-code
-    pkgs-ai-tools.codex
+    inputs.codex.packages.${pkgs.stdenv.hostPlatform.system}.default
     pkgs-ai-tools.t3code
     inputs.herdr.packages.${pkgs.stdenv.hostPlatform.system}.default
 
